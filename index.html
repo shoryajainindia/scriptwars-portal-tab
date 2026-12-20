@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="purple">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PortalTab — Cross-Window Physics Handoff</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="js/geometry.js" defer></script>
+    <script src="js/network.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/renderer.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <main class="chamber" aria-label="PortalTab cross-window physics chamber">
+      <canvas
+        id="chamber-canvas"
+        aria-label="Interactive physics chamber. Drag anywhere to aim and flick the energy sphere across connected window portals."
+      ></canvas>
+
+      <!-- Floating Glassmorphic Telemetry HUD -->
+      <header class="hud hud-top" aria-label="Window status and portal links">
+        <div class="glass-card hud-brand">
+          <div class="brand-row">
+            <span id="status-dot" class="status-dot is-solo" aria-hidden="true"></span>
+            <h1 class="brand-title">PortalTab</h1>
+            <span id="peer-badge" class="status-pill is-solo">SOLO</span>
+          </div>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">ID</span>
+              <span id="window-id" class="meta-value mono">—</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Bounds</span>
+              <span id="bounds-readout" class="meta-value mono">0, 0 · 0×0</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Speed</span>
+              <span id="speed-readout" class="meta-value mono">0 px/s</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Handoff</span>
+              <span id="latency-readout" class="meta-value mono">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="glass-card hud-theme" role="group" aria-label="Color theme">
+            <div class="theme-switcher">
+              <button
+                type="button"
+                class="theme-btn is-active"
+                data-theme-option="purple"
+                aria-pressed="true"
+                title="Purple, Black & White theme"
+              >
+                <span class="theme-swatch swatch-purple" aria-hidden="true"></span>
+                <span>Purple</span>
+              </button>
+              <button
+                type="button"
+                class="theme-btn"
+                data-theme-option="burgundy"
+                aria-pressed="false"
+                title="Burgundy & Black theme"
+              >
+                <span class="theme-swatch swatch-burgundy" aria-hidden="true"></span>
+                <span>Burgundy</span>
+              </button>
+              <button
+                type="button"
+                class="theme-btn"
+                data-theme-option="light"
+                aria-pressed="false"
+                title="Daylight Pearl theme"
+              >
+                <span class="theme-swatch swatch-light" aria-hidden="true"></span>
+                <span>Light</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card hud-portals" aria-label="Active portal edges">
+            <span class="meta-label">Portals</span>
+            <div class="portal-chips">
+              <span id="chip-left" class="portal-chip" data-edge="left">LEFT</span>
+              <span id="chip-right" class="portal-chip" data-edge="right">RIGHT</span>
+              <span id="chip-top" class="portal-chip" data-edge="top">TOP</span>
+              <span id="chip-bottom" class="portal-chip" data-edge="bottom">BOTTOM</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Floating Glassmorphic Control Dock -->
+      <nav class="hud hud-controls" aria-label="Chamber controls">
+        <div class="glass-card control-dock">
+          <button id="btn-reset" class="btn btn-primary" type="button" title="Spawn or reclaim the sphere (R)">
+            Reset / Spawn
+          </button>
+          <button id="btn-random" class="btn" type="button" title="Launch in a random direction (Space)">
+            Launch Random
+          </button>
+          <button id="btn-open-peer" class="btn btn-accent" type="button" title="Open a linked window side-by-side">
+            Open 2nd Window
+          </button>
+          <button
+            id="btn-gravity"
+            class="btn btn-toggle"
+            type="button"
+            aria-pressed="false"
+            title="Toggle Zero-G / Earth-G (G)"
+          >
+            Zero-G
+          </button>
+        </div>
+      </nav>
+
+      <!-- Solo Setup Hint (auto-hidden when linked to a peer) -->
+      <aside id="solo-tip" class="hud hud-tip" role="note">
+        <div class="glass-card tip-card">
+          <span class="tip-badge">TIP</span>
+          <span class="tip-text">
+            Drag anywhere to slingshot the sphere. Click <strong>Open 2nd Window</strong> (or place a second window edge-to-edge) to ignite live cross-window portals.
+          </span>
+        </div>
+      </aside>
+
+      <!-- Transient Toast Notification -->
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Unsupported Browser Fallback Notice -->
+      <div id="unsupported-banner" class="toast toast-warning" role="alert" hidden>
+        BroadcastChannel is unavailable in this browser context. Running in solo sandbox mode.
+      </div>
+    </main>
+  </body>
+</html>
