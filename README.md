@@ -1,5 +1,7 @@
 # PortalTab (2-Window Edition) — Cross-Window Physics Handoff
 
+**[Live Demo → shoryajainindia.github.io/scriptwars-portal-tab](https://shoryajainindia.github.io/scriptwars-portal-tab/)**
+
 **Script Wars 2026 · Task #03 (200 pts)**
 
 A pure vanilla HTML, CSS, and JavaScript physics chamber where a glowing 3D energy sphere seamlessly flies from one browser window into adjacent browser windows across live, auto-detected desktop borders — using zero frameworks, zero physics engines, zero CDNs, and zero external requests.
