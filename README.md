@@ -72,8 +72,11 @@ PortalTab is 100% static with zero build step. Host the `portal-tab/` directory 
 
 ## Screenshots
 
-- _Placeholder:_ `docs/screenshots/side-by-side-portal.png` — Two side-by-side windows linked via `RIGHT` / `LEFT` plasma curtains mid-crossover.
-- _Placeholder:_ `docs/screenshots/vertical-stack-three-windows.png` — Three-window L-shaped layout demonstrating horizontal + vertical portals (`LINKED: 2`).
+![PortalTab — 3D Cross-Window Portal Chamber (Purple · Black · White Theme)](./screenshots/preview.png)
+
+*Live capture from `https://shoryajainindia.github.io/scriptwars-portal-tab/` showing the glowing 3D orb streaking across the chamber at `916 px/s` with its ribbon trail, live bounds HUD, and 4-edge portal indicators (`LEFT`, `RIGHT`, `TOP`, `BOTTOM`).*
+
+> **Try it live:** Click **Open 2nd Window** (or open the URL in two side-by-side browser windows) to watch the plasma portal edge ignite and flick the orb seamlessly across windows! Switch between **Purple · Black · White**, **Burgundy · Black**, and **Light** themes live (synced across tabs via `localStorage`).
 
 ---
 
